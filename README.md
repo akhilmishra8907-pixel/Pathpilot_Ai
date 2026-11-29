@@ -1,4 +1,11 @@
 # Pathpilot_Ai
+
+# PathPilot AI
+
+[🌐 Open Live Website](https://akhilmishra8907-pixel.github.io/Pathpilot_Ai/)
+
+[💻 View Source Code](./index.html)
+
 This is complete front-end ai bot which help student to make their path easy but this don't have backend it is a hackthon project 
 🚀 PathPilot AI – Student Career Development Platform
 
