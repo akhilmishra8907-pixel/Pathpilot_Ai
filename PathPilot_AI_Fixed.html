@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<title>PathPilot AI – Career Development Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+<style>
+:root{--bg:#070b1f;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.12);--tx:#e8ecff;--mu:#9aa5d1;--p:#8b5cf6;--b:#3b82f6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--g:linear-gradient(135deg,#8b5cf6,#3b82f6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.28),transparent),radial-gradient(800px 500px at -10% 30%,rgba(59,130,246,.2),transparent),var(--bg);color:var(--tx);min-height:100vh;line-height:1.55}
+h1,h2,h3,.logo{font-family:Sora,Inter,sans-serif;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+.glass{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{background:var(--g);border:0;color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .15s,box-shadow .2s;box-shadow:0 6px 22px rgba(99,102,241,.35)}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--card);border:1px solid var(--bd);box-shadow:none}
+.btn.sm{padding:8px 13px;font-size:.85rem}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.muted{color:var(--mu)}.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+/* layout */
+#side{position:fixed;left:0;top:0;bottom:0;width:230px;padding:20px 14px;border-right:1px solid var(--bd);background:rgba(7,11,31,.7);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:4px;z-index:20}
+.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:9px;padding:0 8px 18px;cursor:pointer}
+.logo i,.logo svg{background:var(--g);border-radius:9px;padding:5px;width:30px;height:30px;color:#fff}
+.nv{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:12px;color:var(--mu);cursor:pointer;border:0;background:none;width:100%;text-align:left;font-weight:500}
+.nv:hover{background:var(--card);color:var(--tx)}.nv.on{background:var(--g);color:#fff}
+.nv svg{width:18px;height:18px;flex:none}
+#main{margin-left:230px;padding:28px;max-width:1100px}
+#bot{display:none}
+#more{position:fixed;right:10px;bottom:76px;width:200px;z-index:40;padding:8px;background:#121838}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.top h2{font-size:1.55rem}
+@media(max-width:899px){#side{display:none}#main{margin:0;padding:18px 14px 100px}
+#bot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,16,48,.92);backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+#bot button{flex:1;background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;padding:6px 0;cursor:pointer}
+#bot button.on{color:#fff}#bot button.on svg{color:var(--p)}#bot svg{width:21px;height:21px}}
+/* landing */
+.land{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+.lnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px}
+.hero{text-align:center;padding:20px 0 50px}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;margin:18px auto 26px;color:var(--mu);font-size:1.05rem}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);font-size:.8rem;margin-bottom:18px}
+.sec{margin:46px 0 16px;font-size:1.5rem;text-align:center}
+.ft i,.ft svg{width:26px;height:26px;color:var(--p);margin-bottom:8px}
+.step{display:flex;gap:12px;align-items:flex-start}.step b{background:var(--g);min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+/* forms */
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:.9rem}
+input[type=text],input[type=number],select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.05)}
+select option{background:#121838}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:.85rem;user-select:none}
+.chip.on{background:var(--g);border-color:transparent;color:#fff}
+.err{color:var(--bad);font-size:.82rem;margin-top:6px}
+/* bars + ring */
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .6s}
+.bar.ok i{background:var(--ok)}.bar.bad i{background:var(--bad)}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;margin:auto;transition:background .6s}
+.ring div{width:100px;height:100px;border-radius:50%;background:#0c1233;display:grid;place-items:center;font:800 1.8rem Sora,Inter,system-ui,sans-serif}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.stat{font:800 1.9rem Sora,Inter,system-ui,sans-serif}.tag{font-size:.72rem;padding:3px 9px;border-radius:99px;background:rgba(139,92,246,.25)}
+.tag.ok{background:rgba(52,211,153,.2);color:var(--ok)}.tag.bad{background:rgba(248,113,113,.2);color:var(--bad)}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer}
+.opt.on{border-color:var(--p);background:rgba(139,92,246,.22)}
+details{margin-bottom:10px}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer}
+.task input{width:19px;height:19px;accent-color:#8b5cf6;margin-top:2px;flex:none}.task.d span{text-decoration:line-through;opacity:.5}
+/* chat */
+#msgs{height:min(55vh,460px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
+.m{max-width:85%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.m.u{align-self:flex-end;background:var(--g)}.m.a{align-self:flex-start;background:rgba(255,255,255,.09)}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mu);animation:bl 1s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.2;transform:translateY(-3px)}}
+/* overlays */
+#toasts{position:fixed;top:14px;right:14px;left:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:100;pointer-events:none}
+.toast{padding:12px 16px;border-radius:12px;background:#151c45;border:1px solid var(--bd);border-left:4px solid var(--ok);animation:ti .3s;max-width:360px}.toast.error{border-left-color:var(--bad)}
+@keyframes ti{from{opacity:0;transform:translateY(-10px)}}
+#load{position:fixed;inset:0;background:rgba(7,11,31,.75);display:grid;place-items:center;z-index:90;backdrop-filter:blur(4px)}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--p);animation:sp .8s linear infinite;margin:auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.view{animation:ti .35s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+canvas{max-width:100%}
+</style>
+</head>
+<body>
+<div id="toasts" aria-live="polite"></div>
+<div id="load" class="hide"><div><div class="spin"></div><p id="loadt" class="muted" style="margin-top:12px;text-align:center">Working…</p></div></div>
+<nav id="side" class="hide"></nav>
+<div id="app"></div>
+<nav id="bot" class="hide"></nav>
+<div id="more" class="glass hide"></div>
+
+<script>
+"use strict";
+/* ============ CONFIG ============
+   Set AI_ENDPOINT to YOUR secure backend URL (never put API keys here).
+   The backend receives POST {message, profile, history} and must return {reply}.
+   Left empty = clearly labelled local demo mentor. */
+const AI_ENDPOINT = "";
+
+/* ============ DATA ============ */
+const INTERESTS=["Web Development","Data & Analytics","Artificial Intelligence","Cybersecurity","Cloud & Infrastructure","Design","Startups","Problem Solving"];
+const CAREERS=[
+{id:"web",name:"Full-Stack Web Developer",ic:"globe",cat:"web",int:["Web Development","Design","Startups"],sk:["HTML","CSS","JavaScript","React","Node.js","APIs","Git","SQL"],
+ desc:"Build complete websites and apps, from interface to database.",
+ top:["HTML & semantic markup","CSS layouts & responsive design","JavaScript fundamentals","DOM & browser APIs","Git & GitHub","React basics","React state & routing","Node.js & Express","REST APIs","SQL & databases","Authentication & security","Deploy & portfolio polish"]},
+{id:"data",name:"Data Analyst",ic:"database",cat:"data",int:["Data & Analytics","Problem Solving"],sk:["Python","SQL","Excel","Statistics","Pandas","Data Visualization","Git"],
+ desc:"Turn raw data into insights that guide business decisions.",
+ top:["Excel formulas & pivots","Python basics","Python data structures","SQL queries","SQL joins & aggregation","Statistics basics","Pandas cleaning","Pandas analysis","Data visualization","Dashboards","Storytelling with data","Capstone analysis"]},
+{id:"ai",name:"AI / Machine Learning Engineer",ic:"cpu",cat:"ai",int:["Artificial Intelligence","Data & Analytics","Problem Solving"],sk:["Python","Machine Learning","Statistics","Pandas","TensorFlow","SQL","APIs","Git"],
+ desc:"Design models and intelligent features that learn from data.",
+ top:["Python fundamentals","NumPy & Pandas","Statistics & probability","Linear algebra intuition","ML concepts","Supervised learning","Model evaluation","Neural networks","TensorFlow basics","Model serving via APIs","SQL for ML data","Capstone ML app"]},
+{id:"sec",name:"Cybersecurity Analyst",ic:"shield",cat:"sec",int:["Cybersecurity","Problem Solving"],sk:["Networking","Linux","Security Basics","Cryptography","Python","Git"],
+ desc:"Protect systems by finding and fixing weaknesses before attackers do.",
+ top:["Networking fundamentals","TCP/IP & DNS","Linux command line","Linux permissions","Security principles","Web vulnerabilities (OWASP)","Cryptography basics","Python scripting","Log analysis","Vulnerability scanning","Incident response","Capstone security audit"]},
+{id:"cloud",name:"Cloud / DevOps Engineer",ic:"cloud",cat:"cloud",int:["Cloud & Infrastructure","Problem Solving"],sk:["Linux","AWS","Docker","CI/CD","Git","Networking","Python"],
+ desc:"Run and automate the infrastructure that apps live on.",
+ top:["Linux essentials","Networking basics","Git workflows","Python automation","Cloud concepts & AWS","AWS compute & storage","Docker basics","Docker compose","CI/CD pipelines","Monitoring & logs","Infrastructure thinking","Capstone deployment"]}];
+const SKILLS=[...new Set(CAREERS.flatMap(c=>c.sk))];
+const CN={prog:"Programming Logic",web:"Web",data:"Data",ai:"AI / ML",sec:"Security",cloud:"Cloud"};
+const QUIZ=[
+{c:"prog",q:"What does a loop do?",o:["Stops a program","Repeats code","Stores a file","Draws a UI"],a:1},
+{c:"prog",q:"Which structure stores items in order?",o:["Array","Boolean","Comment","Token"],a:0},
+{c:"web",q:"Which tag holds the main page heading?",o:["<p>","<h1>","<div>","<img>"],a:1},
+{c:"web",q:"CSS is mainly used for…",o:["Database queries","Styling pages","Server logic","Encryption"],a:1},
+{c:"data",q:"Which SQL clause filters rows?",o:["ORDER BY","GROUP BY","WHERE","LIMIT"],a:2},
+{c:"data",q:"The average of a data set is its…",o:["Median","Mean","Mode","Range"],a:1},
+{c:"ai",q:"Training data is used to…",o:["Display charts","Teach a model patterns","Host a website","Encrypt traffic"],a:1},
+{c:"ai",q:"Overfitting means the model…",o:["Memorises training data","Runs too fast","Has no data","Uses no maths"],a:0},
+{c:"sec",q:"Phishing is…",o:["A network cable","A fake message that steals info","A backup tool","A coding style"],a:1},
+{c:"sec",q:"HTTPS adds…",o:["Encryption in transit","More ads","Faster images","Free hosting"],a:0},
+{c:"cloud",q:"Docker packages apps into…",o:["Spreadsheets","Containers","Emails","Fonts"],a:1},
+{c:"cloud",q:"CI/CD automates…",o:["Building and deploying code","Logo design","Typing","Printing"],a:0}];
+const PROJ={
+web:[["Personal Portfolio","Beginner",["HTML","CSS"],"Responsive portfolio with about, projects and contact form."],["Task Manager App","Intermediate",["JavaScript","APIs","Git"],"CRUD app with filters and localStorage, then an API."],["Full-Stack Marketplace","Advanced",["React","Node.js","SQL"],"Auth, product listings, cart and deployed backend."]],
+data:[["Sales Excel Dashboard","Beginner",["Excel","Statistics"],"Pivot tables and charts for monthly sales."],["SQL Business Report","Intermediate",["SQL","Python"],"Answer 10 business questions from a sample database."],["End-to-End Analytics Story","Advanced",["Pandas","Data Visualization","Git"],"Clean a public dataset and publish a dashboard with insights."]],
+ai:[["House Price Predictor","Beginner",["Python","Pandas"],"Linear regression on a public housing dataset."],["Spam Classifier","Intermediate",["Machine Learning","Statistics"],"Train and evaluate a text classifier."],["Image Classifier API","Advanced",["TensorFlow","APIs","Git"],"Train a CNN and serve predictions through a web API."]],
+sec:[["Password Strength Checker","Beginner",["Python","Security Basics"],"Rate passwords and explain weaknesses."],["Network Scan Report","Intermediate",["Networking","Linux"],"Scan a lab network and document findings."],["Web App Security Audit","Advanced",["Cryptography","Security Basics","Git"],"Test a demo app for OWASP issues and write a fix report."]],
+cloud:[["Static Site on Cloud","Beginner",["Git","AWS"],"Host a site on a cloud bucket with a custom domain."],["Dockerised App","Intermediate",["Docker","Linux"],"Containerise a small app and run it with compose."],["CI/CD Pipeline","Advanced",["CI/CD","AWS","Docker"],"Auto test, build and deploy on every push."]]};
+const MILE={4:"Foundations complete: you can explain core concepts and build small exercises.",8:"Practical level: you can build a working mini project on your own.",12:"Career-ready: portfolio project finished and shared publicly."};
+const NAV=[["dash","Dashboard","layout-dashboard"],["careers","Careers","compass"],["analysis","AI Analysis","sparkles"],["quiz","Assessment","clipboard-check"],["gap","Skill Gap","bar-chart-3"],["road","Roadmap","map"],["proj","Projects","folder"],["mentor","AI Mentor","bot"]];
+const BOT=["dash","careers","road","mentor"];
+
+/* ============ STATE ============ */
+const KEY="pathpilot_v1";
+let S={p:null,q:null,done:{},start:null,chat:[]};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage unavailable: progress will not be saved.","error")}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const career=id=>CAREERS.find(c=>c.id===id)||CAREERS[0];
+let cur="land",chart=null,qi=0,qa=[],tw=null;
+
+/* ============ UI HELPERS ============ */
+function toast(msg,type){const t=document.createElement("div");t.className="toast "+(type||"");t.textContent=msg;$("#toasts").appendChild(t);setTimeout(()=>t.remove(),3200)}
+/* Shows loading overlay, then runs fn */
+function withLoad(txt,fn,ms){$("#loadt").textContent=txt;$("#load").classList.remove("hide");setTimeout(()=>{$("#load").classList.add("hide");try{fn()}catch(e){console.error(e);toast("Error: "+e.message,"error")}},ms||800)}
+const bar=(v,cls)=>`<div class="bar ${cls||""}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
+
+/* ============ CORE LOGIC ============ */
+/* Rank careers by interests, skills, goal and quiz results */
+function match(){const p=S.p;return CAREERS.map(c=>{const si=c.sk.filter(s=>p.skills.includes(s)),ii=c.int.filter(i=>p.interests.includes(i));
+ let sc=ii.length/c.int.length*40+si.length/c.sk.length*30+(p.goal===c.id?20:0);
+ const q=S.q&&S.q.cat[c.cat];if(q)sc+=q.r/q.t*10;
+ return{c,si,ii,pct:Math.min(99,Math.round(sc+10))}}).sort((a,b)=>b.pct-a.pct)}
+const target=()=>career(S.p.target);
+function catPct(k){const q=S.q&&S.q.cat[k];return q?Math.round(q.r/q.t*100):null}
+/* Weakest relevant quiz category (<60%) adds an extra week-1 task */
+function weak(){if(!S.q)return null;const t=target(),l=[t.cat,"prog"].map(k=>[k,catPct(k)]).filter(x=>x[1]!==null&&x[1]<60).sort((a,b)=>a[1]-b[1]);return l.length?l[0][0]:null}
+/* Build the personalised 12-week plan */
+function plan(){const t=target(),h=S.p.hours,w=weak(),out=[];
+ for(let i=0;i<12;i++){const top=t.top[i],ts=[
+  {id:`w${i+1}a`,t:`Learn: ${top} (${Math.max(1,Math.round(h*3))}h this week)`},
+  {id:`w${i+1}b`,t:`Practice: build one small exercise on "${top}"`},
+  {id:`w${i+1}c`,t:`Reflect: write 3 key takeaways and 1 question`}];
+  if(i===0&&w)ts.push({id:"w1x",t:`Extra (from your quiz): revise ${CN[w]} fundamentals`});
+  out.push({n:i+1,topic:top,tasks:ts,mile:MILE[i+1]})}
+ return out}
+const allTasks=()=>plan().flatMap(w=>w.tasks);
+const doneCount=()=>{const ids=new Set(allTasks().map(t=>t.id));return Object.keys(S.done).filter(k=>S.done[k]&&ids.has(k)).length};
+const curWeek=()=>Math.min(12,Math.floor((Date.now()-S.start)/6048e5)+1);
+function gap(){const t=target();return{have:t.sk.filter(s=>S.p.skills.includes(s)),miss:t.sk.filter(s=>!S.p.skills.includes(s))}}
+/* Readiness = 40% skill coverage + 30% quiz + 30% task completion */
+function readiness(){const t=target(),g=gap(),cov=g.have.length/t.sk.length;
+ const qs=[catPct(t.cat),catPct("prog")].filter(x=>x!==null),qz=qs.length?qs.reduce((a,b)=>a+b)/qs.length/100:0;
+ const n=allTasks().length;return Math.round(cov*40+qz*30+(doneCount()/n)*30)}
+
+/* ============ NAVIGATION ============ */
+function go(v){
+ clearInterval(tw);
+ const needP=!["land","onb"].includes(v);
+ if(needP&&!S.p){toast("Create your profile first.","error");v="onb"}
+ cur=v;window.scrollTo(0,0);$("#more").classList.add("hide");
+ const app=!["land","onb"].includes(v);
+ $("#side").classList.toggle("hide",!app);$("#bot").classList.toggle("hide",!app);
+ if(app){$("#app").innerHTML=`<main id="main" class="view"></main>`;render(v,$("#main"));drawNav()}
+ else{$("#app").innerHTML="";const d=document.createElement("div");d.className="view";$("#app").appendChild(d);render(v,d)}
+ icons()}
+/* Renders a screen; shows a readable error instead of a blank page */
+function render(v,el){try{R[v](el)}catch(e){console.error(e);el.innerHTML=`<div class="land"><div class="glass"><h3>This screen could not load</h3><p class="muted" style="margin:8px 0 14px">${esc(e.message)}</p><button class="btn" onclick="go('${S.p?"dash":"land"}')">Go back</button></div></div>`}}
+function drawNav(){
+ $("#side").innerHTML=`<div class="logo" onclick="go('land')"><i data-lucide="rocket"></i>PathPilot AI</div>`+NAV.map(n=>`<button class="nv ${cur===n[0]?"on":""}" onclick="go('${n[0]}')"><i data-lucide="${n[2]}"></i>${n[1]}</button>`).join("")+`<div style="flex:1"></div><button class="nv" onclick="go('land')"><i data-lucide="home"></i>Home page</button><button class="nv" onclick="resetAll()"><i data-lucide="rotate-ccw"></i>Reset demo data</button>`;
+ $("#bot").innerHTML=BOT.map(k=>{const n=NAV.find(x=>x[0]===k);return `<button class="${cur===k?"on":""}" onclick="go('${k}')"><i data-lucide="${n[2]}"></i>${n[1]}</button>`}).join("")+`<button onclick="$('#more').classList.toggle('hide')"><i data-lucide="more-horizontal"></i>More</button>`;
+ $("#more").innerHTML=["analysis","quiz","gap","proj"].map(k=>{const n=NAV.find(x=>x[0]===k);return `<button class="nv" onclick="go('${k}')"><i data-lucide="${n[2]}"></i>${n[1]}</button>`}).join("")+`<button class="nv" onclick="go('land')"><i data-lucide="home"></i>Home page</button><button class="nv" onclick="resetAll()"><i data-lucide="rotate-ccw"></i>Reset demo</button>`}
+function resetAll(){if(!confirm("Reset all demo data? This clears your profile, quiz and progress."))return;
+ withLoad("Resetting…",()=>{S={p:null,q:null,done:{},start:null,chat:[]};try{localStorage.removeItem(KEY)}catch(e){}qi=0;qa=[];toast("Demo data reset.");go("land")},500)}
+
+/* ============ VIEWS ============ */
+const R={};
+R.land=el=>{const has=!!S.p;el.innerHTML=`<div class="land">
+<div class="lnav"><div class="logo" style="padding:0"><i data-lucide="rocket"></i>PathPilot AI</div><button class="btn ghost sm" onclick="go('${has?"dash":"onb"}')">${has?"Open dashboard":"Student profile"}</button></div>
+<section class="hero"><span class="pill">AI-powered career development for students</span>
+<h1>Know your tech career.<br><span class="grad">Follow a plan that adapts to you.</span></h1>
+<p>Take a 2-minute profile, test your skills, see exactly what is missing, and get a personal 12-week roadmap with projects and a mentor.</p>
+<button class="btn" onclick="go('${has?"dash":"onb"}')"><i data-lucide="sparkles"></i>${has?"Continue your journey":"Create student profile"}</button></section>
+<h2 class="sec">Everything a student needs to get hired</h2>
+<div class="grid g3">
+${[["compass","Career discovery","Matches careers to your skills, interests and goal, with reasons."],["clipboard-check","Skill assessment","A quick quiz that shows strengths and weak areas."],["bar-chart-3","Skill gap analysis","See what you have and what the career still needs."],["map","12-week roadmap","Weekly topics, tasks and milestones that adapt to your results."],["folder","Project ideas","Beginner to advanced builds for your portfolio."],["bot","AI career mentor","Ask questions and get guidance based on your profile."]].map(f=>`<div class="glass ft"><i data-lucide="${f[0]}"></i><h3>${f[1]}</h3><p class="muted">${f[2]}</p></div>`).join("")}</div>
+<h2 class="sec">How it works</h2>
+<div class="grid g2">${["Tell us about your skills, interests and study time.","Take the assessment to find your strengths.","Review your matches and skill gaps.","Follow the roadmap and watch your readiness score grow."].map((s,i)=>`<div class="glass step"><b>${i+1}</b><p>${s}</p></div>`).join("")}</div>
+<div style="text-align:center;margin-top:40px"><button class="btn" onclick="go('${has?"dash":"onb"}')">${has?"Open dashboard":"Create my career plan"}</button></div></div>`};
+
+R.onb=el=>{const p=S.p||{name:"",edu:"",skills:[],interests:[],goal:"",hours:2};
+ el.innerHTML=`<div class="land" style="max-width:640px"><div class="logo" onclick="go('land')" style="padding-left:0"><i data-lucide="rocket"></i>PathPilot AI</div>
+<div class="glass"><h2>${S.p?"Edit your profile":"Tell us about you"}</h2><p class="muted">This powers your matches, gaps and roadmap. Demo profile is saved on this device only; this is not a cloud account or password-based sign-in.</p>
+<form id="f" novalidate>
+<label for="nm">Your name</label><input id="nm" type="text" maxlength="40" value="${esc(p.name)}" placeholder="e.g. Aarav"><div class="err" id="e1"></div>
+<label for="ed">Education</label><select id="ed"><option value="">Select…</option>${["Class 12","Diploma","BCA / BSc IT","BTech / BE","MCA / MTech","Other"].map(o=>`<option ${p.edu===o?"selected":""}>${o}</option>`).join("")}</select><div class="err" id="e2"></div>
+<label>Current skills (tap all you know; skip if beginner)</label><div class="chips" id="sk">${SKILLS.map(s=>`<span class="chip ${p.skills.includes(s)?"on":""}" role="button" tabindex="0" data-v="${s}">${s}</span>`).join("")}</div>
+<label>Interests (pick at least one)</label><div class="chips" id="in">${INTERESTS.map(s=>`<span class="chip ${p.interests.includes(s)?"on":""}" role="button" tabindex="0" data-v="${s}">${s}</span>`).join("")}</div><div class="err" id="e3"></div>
+<label for="gl">Career goal</label><select id="gl"><option value="">Not sure yet, recommend for me</option>${CAREERS.map(c=>`<option value="${c.id}" ${p.goal===c.id?"selected":""}>${c.name}</option>`).join("")}</select>
+<label for="hr">Daily study hours (1–12)</label><input id="hr" type="text" inputmode="decimal" value="${p.hours}"><div class="err" id="e4"></div>
+<button class="btn" style="width:100%;margin-top:22px" type="submit"><i data-lucide="sparkles"></i>Analyse my profile</button></form></div></div>`;
+ el.querySelectorAll(".chip").forEach(c=>{const t=()=>c.classList.toggle("on");c.onclick=t;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}});
+ $("#f").onsubmit=e=>{e.preventDefault();
+  const name=$("#nm").value.trim(),edu=$("#ed").value,hours=parseFloat($("#hr").value.replace(",","."));
+  const skills=[...document.querySelectorAll("#sk .on")].map(x=>x.dataset.v),interests=[...document.querySelectorAll("#in .on")].map(x=>x.dataset.v);
+  $("#e1").textContent=name.length<2?"Enter your name (at least 2 characters).":"";
+  $("#e2").textContent=edu?"":"Choose your education.";
+  $("#e3").textContent=interests.length?"":"Pick at least one interest.";
+  $("#e4").textContent=(hours>=1&&hours<=12)?"":"Enter hours between 1 and 12.";
+  const bad=document.querySelector(".err:not(:empty)");if(bad){toast("Please fix the highlighted fields.","error");bad.scrollIntoView({block:"center",behavior:"smooth"});return}
+  const old=S.p;S.p={name,edu,skills,interests,goal:$("#gl").value,hours,target:old?old.target:""};
+  withLoad("Analysing your profile…",()=>{const m=match();
+   if(S.p.goal)S.p.target=S.p.goal;else if(!old||!old.target||!old.goal)S.p.target=m[0].c.id;
+   if(!S.start)S.start=Date.now();save();toast("Profile saved. Generating your AI analysis…");go("analysis")},1100)}};
+
+R.dash=el=>{const p=S.p,t=target(),sc=readiness(),n=allTasks().length,d=doneCount(),cw=curWeek(),g=gap();
+ const exp=(cw-1)*3,behind=d<exp;
+ el.innerHTML=`<div class="top"><div><h2>Hi ${esc(p.name)} 👋</h2><p class="muted">Target: <b>${t.name}</b> · Week ${cw} of 12 · ${p.hours}h/day</p></div><button class="btn ghost sm" onclick="go('onb')"><i data-lucide="user"></i>Edit profile</button></div>
+<div class="grid g3">
+<div class="glass" style="text-align:center"><div class="ring" style="background:conic-gradient(#8b5cf6 ${sc*3.6}deg,rgba(255,255,255,.1) 0)"><div>${sc}%</div></div><p style="margin-top:10px"><b>Career readiness</b></p><p class="muted" style="font-size:.8rem">Skills 40% · Quiz 30% · Tasks 30%</p></div>
+<div class="glass"><p class="muted">Tasks</p><div class="stat">${d}<span class="muted" style="font-size:1rem">/${n}</span></div>${bar(d/n*100)}<p class="muted" style="margin-top:8px">${d} completed · ${n-d} pending</p></div>
+<div class="glass"><p class="muted">Skills covered</p><div class="stat">${g.have.length}<span class="muted" style="font-size:1rem">/${t.sk.length}</span></div>${bar(g.have.length/t.sk.length*100,"ok")}<p class="muted" style="margin-top:8px">${g.miss.length?"Missing: "+g.miss.slice(0,3).join(", ")+(g.miss.length>3?"…":""):"All required skills covered!"}</p></div></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="glass"><h3>Weekly progress</h3><div style="height:220px;margin-top:10px"><canvas id="ch"></canvas></div><div id="chfb"></div></div>
+<div class="glass"><h3>Next steps</h3>
+<p style="margin:10px 0" class="${behind?"":"muted"}">${behind?"⚠ You are behind the plan. Finish "+(exp-d)+" earlier task(s) first, or add "+Math.ceil(p.hours*.5)+"h of study per day.":"✔ You are on track. Keep going!"}</p>
+${S.q?`<p class="muted">Last quiz: ${S.q.score}/${S.q.total} correct.</p>`:`<p class="muted">You have not taken the assessment yet. It improves your matches and roadmap.</p>`}
+<div class="row" style="margin-top:14px;flex-wrap:wrap;justify-content:flex-start"><button class="btn sm" onclick="go('road')">Open roadmap</button><button class="btn ghost sm" onclick="go('quiz')">${S.q?"Retake":"Take"} quiz</button><button class="btn ghost sm" onclick="go('mentor')">Ask mentor</button></div></div></div>
+<div class="glass" style="margin-top:14px"><h3>Learning milestones</h3><div class="grid g3" style="margin-top:10px">${[4,8,12].map(w=>{const ws=plan().slice(w-4,w).flatMap(x=>x.tasks),dn=ws.filter(x=>S.done[x.id]).length,ok=dn===ws.length;return `<div><div class="row"><b>Week ${w}</b><span class="tag ${ok?"ok":""}">${ok?"Achieved":dn+"/"+ws.length}</span></div><p class="muted" style="font-size:.85rem;margin:6px 0">${MILE[w]}</p>${bar(dn/ws.length*100,ok?"ok":"")}</div>`}).join("")}</div></div>`;
+ drawChart()};
+function drawChart(){const c=$("#ch");if(!c)return;if(chart){chart.destroy();chart=null}
+ const data=plan().map(w=>Math.round(w.tasks.filter(t=>S.done[t.id]).length/w.tasks.length*100));
+ if(!window.Chart){$("#chfb").innerHTML=data.map((v,i)=>`<div class="row" style="font-size:.8rem"><span style="width:50px">Wk ${i+1}</span><div style="flex:1">${bar(v)}</div></div>`).join("");c.remove();return}
+ chart=new Chart(c,{type:"bar",data:{labels:data.map((_,i)=>"W"+(i+1)),datasets:[{data,backgroundColor:"#8b5cf6",borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{max:100,beginAtZero:true,ticks:{color:"#9aa5d1"},grid:{color:"rgba(255,255,255,.08)"}},x:{ticks:{color:"#9aa5d1"},grid:{display:false}}}}})}
+
+/* ---- AI-style analysis + roadmap (plain text report) ---- */
+function reportText(){const p=S.p,m=match(),t=target(),g=gap(),pl=plan(),pr=PROJ[t.id];
+ let o=`Hi ${p.name}! I analysed your profile (${p.edu}, ${p.hours}h/day of study).\n\nTOP CAREER MATCHES\n`;
+ o+=m.slice(0,3).map((x,i)=>`${i+1}. ${x.c.name} (${x.pct}% fit): ${x.ii.length?"you like "+x.ii.join(", ")+". ":""}${x.si.length?"You already know "+x.si.join(", ")+".":"You would start from the basics."}`).join("\n");
+ o+=`\n\nYOUR TARGET: ${t.name}\nSkills you have: ${g.have.join(", ")||"none yet"}\nSkills to learn: ${g.miss.join(", ")||"none, you are fully covered!"}\n\nYOUR 12-WEEK ROADMAP\n`;
+ pl.forEach(w=>{o+=`\nWeek ${w.n}: ${w.topic}\n`+w.tasks.map(x=>`  - ${x.t}`).join("\n")+(w.mile?`\n  Milestone: ${w.mile}`:"")+"\n"});
+ o+=`\nPROJECTS TO BUILD\n`+pr.map(x=>`- ${x[1]}: ${x[0]} (${x[2].join(", ")})`).join("\n");
+ return o+`\n\nSTART TODAY: ${pl[0].tasks[0].t}\nTick tasks off in the Roadmap tab and your progress updates automatically.`}
+/* Uses your backend if AI_ENDPOINT is set, otherwise the local generator */
+async function getReport(){
+ if(AI_ENDPOINT){try{const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Analyse my profile and give me a 12-week roadmap.",profile:S.p,history:[]})});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();if(j.reply)return j.reply}catch(e){toast("AI backend unavailable. Showing local analysis.","error")}}
+ await new Promise(r=>setTimeout(r,900));return reportText()}
+function download(txt){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="PathPilot-roadmap.txt";document.body.appendChild(a);a.click();a.remove();toast("Roadmap file downloaded.")}catch(e){toast("Download not supported here. Use Copy instead.","error")}}
+R.analysis=el=>{let rep="",done=false;
+ el.innerHTML=`<div class="top"><div><h2>AI analysis & roadmap</h2><p class="muted">${AI_ENDPOINT?"Generated by your configured AI backend.":"<b style='color:var(--warn)'>Demo analysis:</b> generated from built-in career rules. Connect a secure AI backend for live AI-generated analysis."}</p></div></div>
+<div class="glass"><button class="btn ghost sm hide" id="skp" style="margin-bottom:12px">Show full answer now</button><div class="m a" id="rep" style="max-width:100%;width:100%"><span class="dots"><span></span><span></span><span></span></span> Analysing your profile…</div>
+<div class="row hide" id="after" style="margin-top:14px;justify-content:flex-start;flex-wrap:wrap"><button class="btn sm" id="dl"><i data-lucide="download"></i>Download .txt</button><button class="btn ghost sm" id="cp">Copy</button><button class="btn ghost sm" onclick="go('road')">Open interactive roadmap</button><button class="btn ghost sm" onclick="go('mentor')">Ask mentor</button></div>
+</div>`;
+ const box=$("#rep");
+ const fin=()=>{clearInterval(tw);done=true;box.style.whiteSpace="pre-wrap";box.textContent=rep;$("#skp").classList.add("hide");$("#after").classList.remove("hide");icons()};
+ getReport().then(t=>{if(cur!=="analysis"||!$("#rep"))return;rep=t;let i=0;box.style.whiteSpace="pre-wrap";box.textContent="";$("#skp").classList.remove("hide");
+  tw=setInterval(()=>{i+=16;if(i>=rep.length)fin();else box.textContent=rep.slice(0,i)},20)});
+ $("#skp").onclick=()=>{if(rep&&!done)fin()};
+ $("#dl").onclick=()=>download(rep);
+ $("#cp").onclick=()=>{try{navigator.clipboard.writeText(rep).then(()=>toast("Copied to clipboard."),()=>toast("Copy blocked. Use Download instead.","error"))}catch(e){toast("Copy blocked. Use Download instead.","error")}}};
+
+R.careers=el=>{const m=match();
+ el.innerHTML=`<div class="top"><div><h2>Career matches</h2><p class="muted">Ranked using your skills, interests, goal${S.q?" and quiz results":""}.</p></div></div>
+<div class="glass" style="margin-bottom:14px"><h3>Profile analysis for ${esc(S.p.name)}</h3>
+<div class="grid g3" style="margin:12px 0">
+<div><p class="muted">Best match</p><p class="stat" style="font-size:1.2rem">${m[0].c.name}</p><span class="tag ok">${m[0].pct}% fit</span></div>
+<div><p class="muted">Your profile</p><p>${esc(S.p.edu)} · ${S.p.hours}h/day</p><p class="muted">${S.p.skills.length} skill(s) · ${S.p.interests.length} interest(s)</p></div>
+<div><p class="muted">Strongest interests</p><div class="chips" style="margin-top:6px">${S.p.interests.slice(0,3).map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</div></div></div>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sm" onclick="go('quiz')">Take skill quiz</button><button class="btn ghost sm" onclick="go('gap')">See skill gap</button><button class="btn ghost sm" onclick="go('road')">View roadmap</button></div></div>
+<div class="grid g2">${m.map((x,i)=>{const c=x.c,on=S.p.target===c.id;
+ const why=[x.ii.length?`Matches your interest in ${x.ii.join(", ")}.`:"",x.si.length?`You already know ${x.si.join(", ")}.`:"You would start fresh with its core skills.",S.p.goal===c.id?"It is your chosen goal.":"",S.q&&S.q.cat[c.cat]?`Your ${CN[c.cat]} quiz score: ${catPct(c.cat)}%.`:""].filter(Boolean).join(" ");
+ return `<div class="glass"><div class="row"><div class="row" style="justify-content:flex-start"><i data-lucide="${c.ic}"></i><h3>${c.name}</h3></div><span class="tag ${i===0?"ok":""}">${x.pct}%</span></div>${i===0?`<span class="tag ok" style="display:inline-block;margin-top:6px">Best match</span>`:""}<p class="muted" style="margin:8px 0">${c.desc}</p><p style="font-size:.9rem"><b>Why:</b> ${why}</p><div style="margin:10px 0">${bar(x.pct)}</div><div class="chips" style="margin-bottom:12px">${c.sk.map(s=>`<span class="tag ${S.p.skills.includes(s)?"ok":""}">${s}</span>`).join("")}</div>
+ <button class="btn sm ${on?"ghost":""}" ${on?"disabled":""} onclick="setTarget('${c.id}')">${on?"Current target":"Set as my target"}</button></div>`}).join("")}</div>`};
+function setTarget(id){if(Object.values(S.done).some(Boolean)&&!confirm("Changing target creates a new roadmap and clears completed tasks. Continue?"))return;
+ withLoad("Building your roadmap…",()=>{S.p.target=id;S.done={};S.start=Date.now();save();toast("Target set: "+career(id).name);go("gap")},900)}
+
+R.quiz=el=>{
+ if(S.q&&qi===0&&!qa.length){const q=S.q;
+  el.innerHTML=`<div class="top"><div><h2>Skill assessment</h2><p class="muted">Score: ${q.score}/${q.total} (${Math.round(q.score/q.total*100)}%)</p></div><button class="btn sm" onclick="S.q=null;qa=[];qi=0;save();go('quiz')"><i data-lucide="rotate-ccw"></i>Retake</button></div>
+<div class="grid g2"><div class="glass"><h3>Score by area</h3>${Object.keys(CN).filter(k=>q.cat[k]).map(k=>{const v=catPct(k);return `<div style="margin:12px 0"><div class="row"><span>${CN[k]}</span><b>${v}%</b></div>${bar(v,v>=70?"ok":v<50?"bad":"")}</div>`}).join("")}</div>
+<div class="glass"><h3>Strengths</h3><div class="chips" style="margin:8px 0 16px">${Object.keys(q.cat).filter(k=>catPct(k)>=70).map(k=>`<span class="tag ok">${CN[k]}</span>`).join("")||'<span class="muted">None yet. Keep practising!</span>'}</div><h3>Needs work</h3><div class="chips" style="margin-top:8px">${Object.keys(q.cat).filter(k=>catPct(k)<70).map(k=>`<span class="tag bad">${CN[k]}</span>`).join("")||'<span class="muted">Nothing. Great job!</span>'}</div>
+<button class="btn sm" style="margin-top:18px" onclick="go('road')">See adjusted roadmap</button></div></div>`;return}
+ const q=QUIZ[qi];
+ el.innerHTML=`<div class="top"><div><h2>Skill assessment</h2><p class="muted">Question ${qi+1} of ${QUIZ.length} · ${CN[q.c]}</p></div></div><div class="glass">${bar((qi)/QUIZ.length*100)}<h3 style="margin:18px 0 8px">${esc(q.q)}</h3>
+${q.o.map((o,i)=>`<button class="opt ${qa[qi]===i?"on":""}" data-i="${i}">${esc(o)}</button>`).join("")}
+<div class="row" style="margin-top:14px"><button class="btn ghost sm" ${qi===0?"disabled":""} id="pv">Back</button><button class="btn sm" id="nx" ${qa[qi]===undefined?"disabled":""}>${qi===QUIZ.length-1?"Finish":"Next"}</button></div></div>`;
+ el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{qa[qi]=+b.dataset.i;el.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#nx").disabled=false});
+ $("#pv").onclick=()=>{qi--;go("quiz")};
+ $("#nx").onclick=()=>{if(qa[qi]===undefined)return;if(qi<QUIZ.length-1){qi++;go("quiz");return}
+  const cat={};let sc=0;QUIZ.forEach((x,i)=>{cat[x.c]=cat[x.c]||{r:0,t:0};cat[x.c].t++;if(qa[i]===x.a){cat[x.c].r++;sc++}});
+  withLoad("Scoring your answers…",()=>{S.q={score:sc,total:QUIZ.length,cat,date:Date.now()};qi=0;qa=[];save();toast("Assessment saved.");go("quiz")},900)}};
+
+R.gap=el=>{const t=target(),g=gap(),pc=Math.round(g.have.length/t.sk.length*100);
+ el.innerHTML=`<div class="top"><div><h2>Skill gap analysis</h2><p class="muted">You vs. requirements for <b>${t.name}</b></p></div></div>
+<div class="grid g2"><div class="glass"><div class="row"><h3>Coverage</h3><b>${pc}%</b></div>${bar(pc,pc>=70?"ok":"")}
+<div style="margin-top:14px">${t.sk.map(s=>{const h=g.have.includes(s);return `<div class="row" style="margin:11px 0"><span style="width:130px">${s}</span><div style="flex:1">${bar(h?100:8,h?"ok":"bad")}</div><span class="tag ${h?"ok":"bad"}">${h?"Have":"Missing"}</span></div>`}).join("")}</div></div>
+<div class="glass"><h3>Missing skills</h3>${g.miss.length?`<div class="chips" style="margin:10px 0">${g.miss.map(s=>`<span class="tag bad">${s}</span>`).join("")}</div><p class="muted">At ${S.p.hours}h/day, expect roughly ${Math.max(1,Math.ceil(g.miss.length*12/(S.p.hours*7)))} weeks of focused learning to cover these basics.</p>`:`<p style="margin:10px 0">🎉 You cover every required skill. Focus on projects and interviews.</p>`}
+<h3 style="margin-top:18px">Already strong</h3><div class="chips" style="margin:10px 0">${g.have.map(s=>`<span class="tag ok">${s}</span>`).join("")||'<span class="muted">Nothing yet. Your roadmap starts from the basics.</span>'}</div>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn sm" onclick="go('road')">View roadmap</button><button class="btn ghost sm" onclick="go('onb')">Update skills</button></div></div></div>`};
+
+R.road=el=>{const w=plan(),cw=curWeek(),n=allTasks().length;
+ el.innerHTML=`<div class="top"><div><h2>12-week roadmap</h2><p class="muted">${target().name} · ${S.p.hours}h/day${weak()?` · includes extra ${CN[weak()]} revision from your quiz`:""}</p></div><button class="btn ghost sm" onclick="regen()"><i data-lucide="rotate-ccw"></i>Regenerate</button></div>
+<div class="glass" style="margin-bottom:14px"><div class="row"><b id="rp">${doneCount()}/${n} tasks done</b><span class="tag">Week ${cw}</span></div><div id="rb" style="margin-top:8px">${bar(doneCount()/n*100)}</div></div>
+${w.map(x=>{const d=x.tasks.filter(t=>S.done[t.id]).length;return `<details class="glass" ${x.n===cw?"open":""}><summary><span>Week ${x.n}: ${x.topic}</span><span class="tag ${d===x.tasks.length?"ok":""}" id="wc${x.n}">${d}/${x.tasks.length}</span></summary>
+${x.tasks.map(t=>`<label class="task ${S.done[t.id]?"d":""}" style="margin:0;font-weight:400"><input type="checkbox" data-id="${t.id}" data-w="${x.n}" ${S.done[t.id]?"checked":""}><span>${esc(t.t)}</span></label>`).join("")}
+${x.mile?`<p style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(139,92,246,.18)">🏁 <b>Milestone:</b> ${x.mile}</p>`:""}</details>`}).join("")}`;
+ el.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.onchange=()=>{S.done[cb.dataset.id]=cb.checked;save();cb.closest(".task").classList.toggle("d",cb.checked);
+  const wk=w[cb.dataset.w-1],d=wk.tasks.filter(t=>S.done[t.id]).length,tag=$("#wc"+wk.n);tag.textContent=d+"/"+wk.tasks.length;tag.classList.toggle("ok",d===wk.tasks.length);
+  $("#rp").textContent=doneCount()+"/"+n+" tasks done";$("#rb").innerHTML=bar(doneCount()/n*100);
+  if(cb.checked)toast(d===wk.tasks.length?`Week ${wk.n} complete! 🎉`:"Task completed.")})};
+function regen(){withLoad("Regenerating your plan…",()=>{save();toast("Roadmap refreshed using your latest profile and quiz.");go("road")},900)}
+
+R.proj=el=>{const t=target(),g=gap();
+ el.innerHTML=`<div class="top"><div><h2>Project recommendations</h2><p class="muted">Portfolio builds for ${t.name}</p></div></div><div class="grid g3">${PROJ[t.id].map(p=>`<div class="glass"><span class="tag ${p[1]==="Beginner"?"ok":p[1]==="Advanced"?"bad":""}">${p[1]}</span><h3 style="margin:10px 0 6px">${p[0]}</h3><p class="muted">${p[3]}</p><p style="margin:10px 0 6px;font-size:.85rem"><b>Skills needed:</b></p><div class="chips">${p[2].map(s=>`<span class="tag ${g.have.includes(s)?"ok":""}">${s}</span>`).join("")}</div></div>`).join("")}</div><p class="muted" style="margin-top:14px">Green skills are ones you already have.</p>`};
+
+R.mentor=el=>{
+ el.innerHTML=`<div class="top"><div><h2>AI Career Mentor</h2><p class="muted">${AI_ENDPOINT?"Connected to your configured AI backend.":"<b style='color:var(--warn)'>Local demo mode:</b> rule-based answers from your profile. No real AI is connected."}</p></div><button class="btn ghost sm" onclick="S.chat=[];save();go('mentor')">Clear chat</button></div>
+<div class="glass"><div id="msgs"></div><div class="chips" style="margin:12px 0">${["What should I learn this week?","Which skills am I missing?","Suggest a project","How do I prepare for interviews?","I feel stuck"].map(q=>`<span class="chip" role="button" tabindex="0">${q}</span>`).join("")}</div>
+<form id="cf" class="row"><input id="ci" type="text" maxlength="300" placeholder="Ask your mentor…" autocomplete="off" style="flex:1"><button class="btn" type="submit" aria-label="Send"><i data-lucide="send"></i></button></form></div>`;
+ if(!S.chat.length)S.chat.push({r:"a",t:`Hi ${S.p.name}! I'm your career mentor${AI_ENDPOINT?"":" (local demo mode)"}. Ask me about your roadmap, skills, projects or interviews.`});
+ S.chat.forEach(m=>addMsg(m.r,m.t));
+ el.querySelectorAll(".chip").forEach(c=>{const f=()=>send(c.textContent);c.onclick=f;c.onkeydown=e=>{if(e.key==="Enter")f()}});
+ $("#cf").onsubmit=e=>{e.preventDefault();const v=$("#ci").value.trim();if(!v){toast("Type a question first.","error");return}$("#ci").value="";send(v)}};
+function addMsg(r,t){const d=document.createElement("div");d.className="m "+r;d.textContent=t;const b=$("#msgs");if(!b)return d;b.appendChild(d);b.scrollTop=b.scrollHeight;return d}
+async function send(txt){S.chat.push({r:"u",t:txt});addMsg("u",txt);
+ const typ=document.createElement("div");typ.className="m a";typ.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';$("#msgs").appendChild(typ);$("#msgs").scrollTop=1e6;
+ let rep;
+ try{if(AI_ENDPOINT){const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:txt,profile:S.p,history:S.chat.slice(-10)})});if(!r.ok)throw new Error("HTTP "+r.status);rep=(await r.json()).reply;if(!rep)throw new Error("Empty reply")}
+ else{await new Promise(r=>setTimeout(r,700));rep=demoReply(txt)}}
+ catch(e){toast("Mentor backend unavailable. Using local demo answer.","error");rep=demoReply(txt)}
+ typ.remove();S.chat.push({r:"a",t:rep});addMsg("a",rep);save()}
+/* Rule-based local mentor (demo only, not real AI) */
+function demoReply(q){
+ q=String(q||"").toLowerCase();
+ const p=S.p,t=target(),g=gap(),cw=curWeek(),wk=plan()[curWeek()-1],left=allTasks().filter(x=>!S.done[x.id]);
+ if(/week|today|tomorrow|next|learn|study|start/.test(q))
+  return `Your current plan is Week ${cw}: ${wk.topic}.\n\nStart with: ${left.length?left[0].t:"All current tasks are complete; choose a portfolio project"}.\n\nStudy routine for ${p.hours} hour(s)/day: learn one concept, practise it, then write down what you understood.`;
+ if(/skill|gap|missing|weakness|know/.test(q))
+  return g.miss.length?`For ${t.name}, these required skills are not yet selected in your profile: ${g.miss.join(", ")}.\n\nStart with ${g.miss[0]}. Skills already listed: ${g.have.join(", ")||"none yet"}. You can update these from Edit Profile.`:`Your profile lists all skills in the ${t.name} checklist. Next, prove them through projects and practice.`;
+ if(/project|portfolio|build/.test(q)){
+  const pr=PROJ[t.id];
+  return `Start with "${pr[0][0]}" (${pr[0][1]}). ${pr[0][3]}\n\nAfter that, try "${pr[1][0]}". Open the Projects tab for more recommendations.`;
+ }
+ if(/interview|resume|cv|job|hire|placement/.test(q))
+  return `For ${t.name} preparation:\n1. Build 2–3 small projects and publish them with clear READMEs.\n2. Practise explaining what you built and how you solved problems.\n3. Revise these core skills: ${t.sk.slice(0,5).join(", ")}.\n\nUse your roadmap to plan weekly practice.`;
+ if(/career|which|suitable|fit|goal/.test(q)){
+  const best=match().slice(0,3);
+  return `Based on your profile, your strongest career matches are: ${best.map((x,i)=>`${i+1}. ${x.c.name} (${x.pct}% profile fit)`).join("; ")}. Your selected target is ${t.name}. These are guidance matches, not a guarantee of employment.`;
+ }
+ if(/readiness|score|progress|complete/.test(q))
+  return `Your profile-based readiness estimate is ${readiness()}%. You have completed ${doneCount()} of ${allTasks().length} roadmap tasks. This is a progress indicator, not a verified hiring score.`;
+ if(/stuck|tired|demotiv|hard|give up|motivat/.test(q))
+  return `It is okay to feel stuck, ${p.name}. Make the next step smaller: spend 20 minutes on one task from your current week. You have completed ${doneCount()} roadmap tasks so far.`;
+ if(/hello|hi\b|hey|namaste/.test(q))
+  return `Hello ${p.name}! I can help with career matches, missing skills, your weekly roadmap, project ideas and interview preparation. What would you like to work on?`;
+ return `Thanks for asking, ${p.name}. Your target is ${t.name}, and your profile-based readiness estimate is ${readiness()}%.\n\nI can help with your next learning task (${wk.topic}), missing skills (${g.miss.slice(0,4).join(", ")||"none listed"}), project ideas, career options or interview preparation. Ask me about one of these and I’ll use your saved profile to guide the answer.`;
+}
+
+/* ============ INIT ============ */
+document.addEventListener("click",e=>{if(!e.target.closest("#more")&&!e.target.closest("#bot"))$("#more").classList.add("hide")});
+function boot(){try{go(S.p?"dash":"land")}catch(e){console.error(e);$("#app").innerHTML=`<div class="land"><div class="glass"><h3>Something went wrong</h3><p class="muted" style="margin:8px 0 14px">${esc(e.message)}</p><button class="btn" onclick="try{localStorage.removeItem('${KEY}')}catch(e){}location.reload()">Clear saved data and reload</button></div></div>`}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+window.addEventListener("load",icons); /* add icons once the CDN script has arrived */
+</script>
+</body>
+</html>
