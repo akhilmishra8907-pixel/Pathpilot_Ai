@@ -3,6 +3,10 @@
 [🌐 Open Live Website](https://akhilmishra8907-pixel.github.io/Pathpilot_Ai/)
 
 [💻 View Source Code](./index.html)
+[▶️ Watch PathPilot AI Demo]
+## 🎥 Project Demo
+https://drive.google.com/file/d/1bt2g30_GyiKYhIitDJnQS8AvulM7bNAs/view?usp=drivesdk
+
 
 This is complete front-end ai bot which help student to make their path easy but this don't have backend it is a hackthon project 
 🚀 PathPilot AI – Student Career Development Platform
@@ -70,9 +74,3 @@ The current chatbot is a rule-based demo and does not connect to Claude, ChatGPT
 Our goal is to make career guidance more accessible to students and help them take informed steps towards their future.
 
 PathPilot AI – Discover Your Path. Build Your Future.
-
-
-
-[▶️ Watch PathPilot AI Demo]
-## 🎥 Project Demo
-https://drive.google.com/file/d/1bt2g30_GyiKYhIitDJnQS8AvulM7bNAs/view?usp=drivesdk
