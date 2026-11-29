@@ -1,5 +1,3 @@
-# Pathpilot_Ai
-
 # PathPilot AI
 
 [🌐 Open Live Website](https://akhilmishra8907-pixel.github.io/Pathpilot_Ai/)
