@@ -1,5 +1,6 @@
 # PathPilot AI
-NOTE:This is completely made with AI Ai code it all
+NOTE: This is made with AI 
+Ai code it
 
 [🌐 Open Live Website](https://akhilmishra8907-pixel.github.io/Pathpilot_Ai/)
 
