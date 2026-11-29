@@ -66,5 +66,8 @@ Our goal is to make career guidance more accessible to students and help them ta
 
 PathPilot AI – Discover Your Path. Build Your Future.
 
-VEDIO LINK 
+## 🎥 Project Demo
+
+[▶️ Watch PathPilot AI Demo]
+## 🎥 Project Demo
 https://drive.google.com/file/d/1bt2g30_GyiKYhIitDJnQS8AvulM7bNAs/view?usp=drivesdk
