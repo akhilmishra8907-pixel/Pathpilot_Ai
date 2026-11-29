@@ -65,3 +65,6 @@ The current chatbot is a rule-based demo and does not connect to Claude, ChatGPT
 Our goal is to make career guidance more accessible to students and help them take informed steps towards their future.
 
 PathPilot AI – Discover Your Path. Build Your Future.
+
+VEDIO LINK 
+https://drive.google.com/file/d/1bt2g30_GyiKYhIitDJnQS8AvulM7bNAs/view?usp=drivesdk
